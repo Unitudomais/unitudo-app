@@ -1,0 +1,21 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UniTudo Dashboard</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#16324f">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="UniTudo">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>html,body{margin:0;height:100%;background:#16324f;font-family:system-ui,Segoe UI,Arial,sans-serif}
+#f{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);background:#eff2f6;box-sizing:border-box}
+#s{position:fixed;inset:0;display:grid;place-items:center;color:#fff;text-align:center;transition:opacity .4s}
+#s img{width:84px;border-radius:20px;animation:p 1.4s ease-in-out infinite}@keyframes p{50%{transform:scale(1.08);opacity:.75}}
+#s p{font-size:13px;color:#8fa0b8}#e{display:none;padding:24px;color:#fff;text-align:center}</style></head><body>
+<div id="s"><div><img src="icons/icon-192.png" alt=""><p>Abrindo o Dashboard…</p></div></div><div id="e"></div>
+<iframe id="f" allow="clipboard-write; fullscreen" title="Dashboard UniTudo" hidden></iframe>
+<script src="config.js"></script>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const f=document.getElementById('f'),s=document.getElementById('s');
+if(!/^https:\/\/script\.google\.com\/.+\/exec/.test(URL_DASHBOARD)){s.style.display='none';const e=document.getElementById('e');e.style.display='block';e.innerHTML='<h2>Falta configurar</h2><p>Edite o arquivo <b>config.js</b> e cole a URL do Dashboard.</p>'}
+else if(MODO==='direto'){location.replace(URL_DASHBOARD)}
+else{f.src=URL_DASHBOARD;f.hidden=false;f.onload=()=>{s.style.opacity=0;setTimeout(()=>s.remove(),400)};setTimeout(()=>{s.style.opacity=0},12000)}
+</script></body></html>
